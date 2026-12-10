@@ -5434,7 +5434,7 @@ html,body{width:100%;height:100%;background:#000;font-family:'Inter',-apple-syst
 .v3-mvr-check{display:none;position:absolute;top:6px;right:6px;z-index:3;width:22px;height:22px;border-radius:999px;background:#A855F7;align-items:center;justify-content:center;}
 #mvr-mini-row>div.v3-on .v3-mvr-check{display:flex;}
 #v3-pslots>div{flex:0 0 100px;width:100px;height:100px !important;}
-#v3-pslots>div>div:last-child:not([onclick]){font-size:13px !important;line-height:1.35 !important;}
+#v3-pslots>div>div:last-child:not([onclick]){font-size:11px !important;line-height:14px !important;letter-spacing:-.11px;}
 .v3-face{position:relative;flex:0 0 56px;width:56px;height:56px;border-radius:14px;overflow:hidden;cursor:pointer;}
 .v3-face img{width:100%;height:100%;object-fit:cover;display:block;}
 .v3-face span{position:absolute;left:0;right:0;bottom:0;padding:10px 0 3px;text-align:center;font-size:12px;font-weight:500;color:#fff;background:linear-gradient(to top,rgba(0,0,0,.75),transparent);}
@@ -5447,7 +5447,8 @@ html,body{width:100%;height:100%;background:#000;font-family:'Inter',-apple-syst
 .v3-tile.on .v3-mvr-check{display:flex;}
 .v3-tile--up{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#151519;border:1px dashed rgba(255,255,255,.15);box-shadow:none;}
 .v3-tile--up b{width:28px;height:28px;border-radius:999px;background:#212127;border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;}
-.v3-tile--up i{font-style:normal;font-size:12px;font-weight:500;color:#fff;}
+.v3-tile--up i{font-style:normal;font-size:11px;line-height:14px;font-weight:500;letter-spacing:-.11px;color:#fff;}
+.v3-tile--up b img{width:16px !important;height:16px !important;opacity:.4;}   /* same as the empty 2nd/3rd character slot */
 #mv-room-cta.v3-off{background:#383842 !important;color:rgba(255,255,255,.3) !important;box-shadow:none !important;}
 #mv-room-cta.v3-off img{opacity:.3;}
 
@@ -5503,6 +5504,41 @@ html,body{width:100%;height:100%;background:#000;font-family:'Inter',-apple-syst
 #wa-layer .v3-tplpick__item.on .v3-tplpick__thumb{border-color:#A855F7;box-shadow:0 0 0 3px rgba(168,85,247,.25);}
 #wa-layer .v3-tplpick__name{width:100%;font-size:11px;font-weight:500;line-height:1.3;color:#9C9CAB;text-align:center;}
 #wa-layer .v3-tplpick__item.on .v3-tplpick__name{color:#A855F7;}
+
+/* AI Shorts — All Skills (Figma 6623:123015) */
+#screen-shorts .v3-sk{display:block;margin:0 calc(-1 * var(--v3-sk-pad,16px));padding:0 0 24px;}
+#screen-shorts .v3-sk__bar{position:sticky;top:0;z-index:5;margin:0;padding:0 0 12px;background:#09090B;display:flex;flex-direction:column;gap:4px;}
+#screen-shorts .v3-sk__bar::before,#screen-shorts .v3-sk__bar::after{display:none;}
+#screen-shorts .v3-sk__hd{padding:4px 12px 4px 16px;font-size:17px;font-weight:700;line-height:22px;letter-spacing:-.17px;color:#fff;}
+#screen-shorts .v3-sk__nav{display:flex;align-items:flex-end;gap:12px;padding:0 16px;overflow-x:auto;scrollbar-width:none;}
+#screen-shorts .v3-sk__nav::-webkit-scrollbar{display:none;}
+#screen-shorts .v3-sk__grp{display:flex;flex-direction:column;align-items:flex-start;gap:6px;flex-shrink:0;}
+#screen-shorts .v3-sk__grp-lb{font-size:11px;font-weight:500;line-height:16px;letter-spacing:-.11px;color:rgba(255,255,255,.6);text-transform:uppercase;}
+#screen-shorts .v3-sk__grp-lb.on{color:#A855F7;}
+#screen-shorts .v3-sk__chips{display:flex;gap:6px;}
+#screen-shorts .v3-sk__chip{padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.15);font-size:11px;font-weight:500;line-height:16px;letter-spacing:-.11px;color:rgba(255,255,255,.6);white-space:nowrap;flex-shrink:0;transition:background .2s,color .2s;}
+#screen-shorts .v3-sk__chip:hover{color:#fff;}
+#screen-shorts .v3-sk__chip.on{background:#A855F7;color:#fff;}
+#screen-shorts .v3-sk__div{width:1px;height:26px;background:rgba(255,255,255,.15);flex-shrink:0;}
+#screen-shorts .v3-sk__sec{display:flex;flex-direction:column;gap:16px;padding:0 16px;margin-top:24px;}   /* body gap 24 */
+#screen-shorts .v3-sk__bar + .v3-sk__sec{margin-top:12px;}                                                   /* bar keeps 12 below the nav */
+#screen-shorts .v3-sk__lead{font-size:13px;font-weight:700;line-height:18px;letter-spacing:-.13px;color:#A855F7;margin-bottom:8px;} /* 24 to the heading */
+#screen-shorts .v3-sk__head{display:flex;flex-direction:column;gap:4px;}
+#screen-shorts .v3-sk__name{font-size:17px;font-weight:700;line-height:22px;letter-spacing:-.17px;color:#fff;}
+#screen-shorts .v3-sk__desc{font-size:11px;font-weight:500;line-height:16px;letter-spacing:-.11px;color:#808093;}
+#screen-shorts .v3-sk__row{display:flex;gap:10px;margin:0 -16px;padding:0 16px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:0 16px;}
+#screen-shorts .v3-sk__row::-webkit-scrollbar{display:none;}
+#screen-shorts .v3-sk__card{position:relative;flex:0 0 139px;width:139px;height:104px;border-radius:12px;overflow:hidden;padding:8px;display:flex;align-items:flex-end;text-align:left;scroll-snap-align:start;background:#212127;}
+#screen-shorts .v3-sk__card>img,#screen-shorts .v3-sk__card>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;}
+#screen-shorts .v3-sk__scrim{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(9,9,11,.4));pointer-events:none;}
+#screen-shorts .v3-sk__title{position:relative;width:100%;font-size:13px;font-weight:700;line-height:18px;letter-spacing:-.13px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+/* group label (CREATOR / MARKETER) stays pinned at the left edge while its chips scroll under it */
+#screen-shorts .v3-sk__grp-lb{position:sticky;left:0;z-index:1;}  /* Chrome measures sticky inside the nav padding (16) */
+/* MV room — Character Photos slots: smaller add icon + label */
+#v3-pslots [id^="pslot-"]{gap:6px !important;}
+#v3-pslots [id^="pslot-"] > div:first-child{width:28px !important;height:28px !important;border-radius:14px !important;}
+#v3-pslots [id^="pslot-"] > div:first-child img{width:16px !important;height:16px !important;}
+#v3-pslots [id^="pslot-"] > div:nth-child(2){font-size:11px !important;line-height:14px !important;letter-spacing:-.11px;}
 </style>
 </head>
 <body>
@@ -17428,30 +17464,39 @@ function login_v3(fn){ return typeof requireLogin === "function" ? requireLogin(
     const card = $('.agent-composer__card'), skills = $('.agent-composer__skills');
     edgeFade(skills);
 
-    // Smooth height tween when the card's content changes (AgentComposer's ResizeObserver).
+    // Smooth height tween when the card's content changes. Interruptible: a tap mid-animation
+    // starts the next tween from the height currently on screen instead of snapping.
+    let lastH = 0, running = null;
+    const tweenCard = (from) => {
+      const to = card.getBoundingClientRect().height;
+      lastH = to;
+      if (!from || Math.abs(to - from) < 2 || reduce() || !card.offsetParent) return;
+      card.style.overflow = 'hidden';
+      const timing = { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' };
+      const a = card.animate([{ height: from + 'px' }, { height: to + 'px' }], timing);
+      // keep the bottom bar (Idea / send) riding the card's bottom edge while the height tweens
+      const bar = card.querySelector('.agent-composer__bar');
+      if (bar && to > from) bar.animate([{ transform: `translateY(${from - to}px)` }, { transform: 'none' }], timing);
+      running = a;
+      const done = () => { if (running !== a) return; running = null; card.style.overflow = ''; lastH = card.getBoundingClientRect().height; };
+      a.onfinish = done; a.oncancel = done;
+    };
+    const stopTween = () => { const h = card.getBoundingClientRect().height; if (running) { const a = running; running = null; a.cancel(); card.style.overflow = ''; } return h; };
     if (window.ResizeObserver) {
-      let last = 0, running = null;
       new ResizeObserver(() => {
-        if (running) return;
-        const h = card.getBoundingClientRect().height, from = last;
-        last = h;
-        if (!from || Math.abs(h - from) < 2 || reduce() || !card.offsetParent) return;
-        card.style.overflow = 'hidden';
-        const timing = { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' };
-        const bar = card.querySelector('.agent-composer__bar');
-        const gap = () => card.getBoundingClientRect().bottom - (bar ? bar.getBoundingClientRect().bottom : 0);
-        const finalGap = bar ? gap() : 0;
-        const a = card.animate([{ height: from + 'px' }, { height: h + 'px' }], timing);
-        if (bar) { const off = gap() - finalGap; if (Math.abs(off) >= 1) bar.animate([{ transform: `translateY(${off}px)` }, { transform: 'none' }], timing); }
-        running = a;
-        const done = () => { running = null; card.style.overflow = ''; last = card.getBoundingClientRect().height; };
-        a.onfinish = done; a.oncancel = done;
+        if (running || swapping) return;
+        const h = card.getBoundingClientRect().height, from = lastH;
+        if (Math.abs(h - from) < 2) return;
+        // content grew/shrank on its own (typing, chips): tween from the previous height
+        tweenCard(from);
       }).observe(card);
     }
+    let swapping = false;
 
     function render() {
       const key = st.mode + '|' + (st.mode === 'shorts' ? st.recipe || 'free' : '');
       const keepEditor = key === structKey && inRecipe() ? card.querySelector('.agent-recipe__text') : null;
+      const fromH = stopTween(); swapping = true;
       card.className = 'agent-composer__card' + (st.mode === 'song' ? ' agent-composer__card--song' : '');
       card.innerHTML = cardHTML_();
       const ed = card.querySelector('.agent-recipe__text');
@@ -17464,6 +17509,8 @@ function login_v3(fn){ return typeof requireLogin === "function" ? requireLogin(
         else syncDanceEditor(e2, st.character, st.danceStyle);
       }
       structKey = key;
+      tweenCard(fromH);
+      requestAnimationFrame(() => { swapping = false; });
     }
     let skillRects = null;
     function renderSkills() {
@@ -17778,25 +17825,28 @@ function login_v3(fn){ return typeof requireLogin === "function" ? requireLogin(
     const scroller = screen.querySelector('.scr-scroll');
     const host = screen.querySelector('#v3-shorts-page');
     const CATEGORIES = C.TEMPLATE_TABS.flatMap((tab) => tab.rows.map((row) => ({
-      id: 'skills-' + row.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'), title: row.title, group: tab.id, cards: row.cards.slice(0, row.cards.length / 2),
+      id: 'skills-' + row.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'), title: row.title, group: tab.id, cards: row.cards.filter((c, i, arr) => arr.findIndex((x) => x.slug === c.slug) === i),
     })));
     host.innerHTML =
       `<div class="shorts-page__top"></div>` +
       `<section class="shorts-recent"><div class="section-header"><h2 class="section-header__title">Recent</h2>` +
       `<a class="section-header__see-all" data-act="hist">View all in History${IC('ic_chevron-right', 'section-header__see-all-icon')}</a></div>` +
       `<div class="shorts-recent__list">${C.RECENT_SHORTS.map((r) => `<button type="button" class="shorts-recent__item" data-flow="${r.flow}"><img class="shorts-recent__thumb" src="${esc(r.poster)}" alt=""><span class="shorts-recent__meta"><b>${esc(r.title)}</b><span>${esc(r.when)} · Ready</span></span></button>`).join('')}</div></section>` +
-      `<section class="shorts-cat"><div class="shorts-cat__bar"><div class="section-header"><h2 class="section-header__title shorts-cat__title">All Skills</h2></div>` +
-      `<nav class="tabs shorts-cat__nav edge-fade" aria-label="Skill categories">${C.TEMPLATE_TABS.map((t, i) =>
-        (i ? '<span class="shorts-cat__nav-div" aria-hidden="true"></span>' : '') +
-        `<div class="shorts-cat__nav-set"><button type="button" class="shorts-cat__nav-group" data-group="${t.id}">${esc(t.label)}</button><div class="shorts-cat__nav-chips">` +
-        CATEGORIES.filter((c) => c.group === t.id).map((c) => `<button type="button" data-cat="${c.id}" class="tabs__tab">${esc(c.title)}</button>`).join('') + `</div></div>`).join('')}</nav></div>` +
+      /* All Skills — Figma 6623:123015: sticky header + CREATOR / MARKETER chip nav, then one
+         horizontally scrolling row of 139×104 skill cards per category. */
+      `<section class="shorts-cat v3-sk"><div class="shorts-cat__bar v3-sk__bar"><h2 class="v3-sk__hd">All Skills</h2>` +
+      `<nav class="v3-sk__nav shorts-cat__nav edge-fade" aria-label="Skill categories">${C.TEMPLATE_TABS.map((t, i) =>
+        (i ? '<span class="v3-sk__div" aria-hidden="true"></span>' : '') +
+        `<div class="v3-sk__grp"><button type="button" class="v3-sk__grp-lb" data-group="${t.id}">${esc(t.label)}</button><div class="v3-sk__chips">` +
+        CATEGORIES.filter((c) => c.group === t.id).map((c) => `<button type="button" data-cat="${c.id}" class="v3-sk__chip">${esc(c.title)}</button>`).join('') + `</div></div>`).join('')}</nav></div>` +
       CATEGORIES.map((c, i) => {
         const lead = i > 0 && CATEGORIES[i - 1].group !== c.group;
-        return `<section id="${c.id}" class="shorts-cat__sec${lead ? ' shorts-cat__sec--lead' : ''}">` +
-          (lead ? `<h3 class="shorts-cat__group-hd">${esc(C.TEMPLATE_TABS.find((t) => t.id === c.group).label)}</h3>` : '') +
-          `<div class="shorts-cat__hd"><h4 class="shorts-cat__name">${esc(c.title)}</h4><p class="shorts-cat__desc">${esc(C.CATEGORY_DESC[c.title])}</p></div>` +
-          `<div class="shorts-cat__grid">${c.cards.map((card) => `<button type="button" class="shorts-card${card.flow ? ' shorts-card--live' : ''} shorts-card--grid" data-flow="${card.flow || ''}" aria-label="${esc(card.label)}"><span class="shorts-card__media">` +
-            cardHTML({ title: card.label, sub: '', poster: card.poster, video: card.video }) + `<span class="hover-cta" aria-hidden="true">Use Skill</span>${hint(!!card.flow)}</span></button>`).join('')}</div></section>`;
+        return `<section id="${c.id}" class="v3-sk__sec">` +
+          (lead ? `<p class="v3-sk__lead">${esc(C.TEMPLATE_TABS.find((t) => t.id === c.group).label)}</p>` : '') +
+          `<div class="v3-sk__head"><h4 class="v3-sk__name">${esc(c.title)}</h4><p class="v3-sk__desc">${esc(C.CATEGORY_DESC[c.title])}</p></div>` +
+          `<div class="v3-sk__row edge-fade">${c.cards.map((card) => `<button type="button" class="v3-sk__card" data-flow="${card.flow || ''}" aria-label="${esc(card.label)}">` +
+            `<img src="${esc(card.poster)}" alt="">${card.video ? `<video class="card__cover-video" src="${esc(card.video)}" muted loop playsinline preload="none"></video>` : ''}` +
+            `<span class="v3-sk__scrim" aria-hidden="true"></span><span class="v3-sk__title">${esc(card.label)}</span>${hint(!!card.flow)}</button>`).join('')}</div></section>`;
       }).join('') + `</section>` +
       `<div class="shorts-dock" inert><button type="button" class="shorts-dock__bar">${IC('ic_video_shorts', 'shorts-dock__icon')}<span class="shorts-dock__text">${esc(C.SHORTS_PLACEHOLDER)}</span>` +
       `<span class="agent-composer__create agent-composer__create--icon agent-composer__create--on" aria-hidden="true">${IC('ic_arrow_right', 'agent-composer__create-icon')}</span></button></div>`;
@@ -17810,8 +17860,8 @@ function login_v3(fn){ return typeof requireLogin === "function" ? requireLogin(
       if (id === active) return;
       active = id;
       const grp = CATEGORIES.find((c) => c.id === id).group;
-      nav.querySelectorAll('[data-cat]').forEach((b) => { const on = b.dataset.cat === id; b.classList.toggle('tabs__tab--active', on); on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
-      nav.querySelectorAll('[data-group]').forEach((b) => b.classList.toggle('shorts-cat__nav-group--on', b.dataset.group === grp));
+      nav.querySelectorAll('[data-cat]').forEach((b) => { const on = b.dataset.cat === id; b.classList.toggle('on', on); on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
+      nav.querySelectorAll('[data-group]').forEach((b) => b.classList.toggle('on', b.dataset.group === grp));
       const chip = nav.querySelector(`[data-cat="${id}"]`);
       nav.scrollTo({ left: chip.offsetLeft - nav.clientWidth / 2 + chip.offsetWidth / 2, behavior: 'smooth' });
     };
