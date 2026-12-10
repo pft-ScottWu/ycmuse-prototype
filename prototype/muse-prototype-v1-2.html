@@ -17466,9 +17466,11 @@ function login_v3(fn){ return typeof requireLogin === "function" ? requireLogin(
 
     // Smooth height tween when the card's content changes. Interruptible: a tap mid-animation
     // starts the next tween from the height currently on screen instead of snapping.
+    // Heights in layout px (offsetHeight): the phone frame is CSS-scaled, so getBoundingClientRect
+    // returns scaled px and animating to those values overshoots, then snaps back.
     let lastH = 0, running = null;
     const tweenCard = (from) => {
-      const to = card.getBoundingClientRect().height;
+      const to = card.offsetHeight;
       lastH = to;
       if (!from || Math.abs(to - from) < 2 || reduce() || !card.offsetParent) return;
       card.style.overflow = 'hidden';
@@ -17478,14 +17480,14 @@ function login_v3(fn){ return typeof requireLogin === "function" ? requireLogin(
       const bar = card.querySelector('.agent-composer__bar');
       if (bar && to > from) bar.animate([{ transform: `translateY(${from - to}px)` }, { transform: 'none' }], timing);
       running = a;
-      const done = () => { if (running !== a) return; running = null; card.style.overflow = ''; lastH = card.getBoundingClientRect().height; };
+      const done = () => { if (running !== a) return; running = null; card.style.overflow = ''; lastH = card.offsetHeight; };
       a.onfinish = done; a.oncancel = done;
     };
-    const stopTween = () => { const h = card.getBoundingClientRect().height; if (running) { const a = running; running = null; a.cancel(); card.style.overflow = ''; } return h; };
+    const stopTween = () => { const h = card.offsetHeight; if (running) { const a = running; running = null; a.cancel(); card.style.overflow = ''; } return h; };
     if (window.ResizeObserver) {
       new ResizeObserver(() => {
         if (running || swapping) return;
-        const h = card.getBoundingClientRect().height, from = lastH;
+        const h = card.offsetHeight, from = lastH;
         if (Math.abs(h - from) < 2) return;
         // content grew/shrank on its own (typing, chips): tween from the previous height
         tweenCard(from);
@@ -18090,11 +18092,11 @@ function login_v3(fn){ return typeof requireLogin === "function" ? requireLogin(
       function morph(fold) {
         if (folded === fold) return;
         if (morphing) { morphing.cancel(); morphing = null; }
-        const h0 = el.getBoundingClientRect().height;
+        const h0 = el.offsetHeight;
         folded = fold; draw();
         const inner = el.firstElementChild;
         if (inner && !fold) inner.style.animation = 'none';
-        const h1 = el.getBoundingClientRect().height;
+        const h1 = el.offsetHeight;
         if (reduce() || Math.abs(h1 - h0) < 1) return;
         el.style.overflow = 'hidden';
         const timing = { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' };
